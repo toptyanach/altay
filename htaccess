@@ -1,0 +1,22 @@
+ErrorDocument 403 /page69412511.html
+ErrorDocument 404 /page69412511.html
+
+DirectoryIndex page68748045.html
+
+RewriteEngine On
+
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} /robots.txt
+RewriteCond "%{DOCUMENT_ROOT}/robots_%{HTTP_HOST}.txt" -f
+RewriteRule ^(.*)$ robots_%{HTTP_HOST}.txt [NC,L]
+RewriteRule ^success$ page69407507.html [NC]
+RewriteRule ^success/$ page69407507.html [NC]
+
+RewriteRule ^error$ page69412511.html [NC]
+RewriteRule ^error/$ page69412511.html [NC]
+
+RewriteRule ^members/ ma_start.html [NC,L]
+
+
